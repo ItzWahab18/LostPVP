@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #000000;
+  --color-abyss: #0d0705;
+  --color-shell: #170c07;
+  --color-edge: #38190a;
+  --color-ink: #ff7a00;
+  --color-ember: #e24f08;
+  --color-gold: #ffc400;
+  --color-bark: #4a2703;
+  --color-sand: #fff3e2;
+  --color-muted: #bfa18a;
+  --font-display: "Pixelify Sans", ui-monospace, monospace;
+  --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body { background: var(--color-void); color: var(--color-sand); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+/* Stepped corners, taken from the pixel outline of the logo */
+.px {
+  clip-path: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+}
+.panel { background: var(--color-shell); box-shadow: inset 0 0 0 1px var(--color-edge); border-radius: 6px; }
+
+/* Primary button: the striped, extruded face of the LOST letters */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .55rem 1.25rem; font-weight: 700; color: #1b0b00;
+  background: linear-gradient(125deg, #ff8a0a 0 28%, #ffc400 28% 52%, #ff8a0a 52% 78%, #ffb000 78%);
+  border-radius: 4px; box-shadow: 0 5px 0 var(--color-bark), 0 8px 26px rgb(255 122 0 / .28);
+  transition: transform .12s, box-shadow .12s, filter .12s; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--color-bark); }
+.btn:disabled { filter: grayscale(.7) brightness(.7); cursor: not-allowed; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .55rem 1.1rem; border-radius: 4px; font-weight: 500;
+  box-shadow: inset 0 0 0 1px #6b2f0d; color: var(--color-sand); cursor: pointer; transition: background .15s;
+}
+.btn-ghost:hover { background: var(--color-shell); }
+.input {
+  width: 100%; min-height: 2.75rem; padding: .55rem .8rem; border-radius: 4px; background: var(--color-abyss);
+  box-shadow: inset 0 0 0 1px #5a280c; color: var(--color-sand); outline: none;
+}
+.input:focus { box-shadow: inset 0 0 0 2px var(--color-ink); }
+.input::placeholder { color: #87695a; }
+select.input option { background: var(--color-abyss); }
+.link { color: var(--color-gold); text-underline-offset: 3px; }
+.link:hover { text-decoration: underline; }
+.prose-store p, .prose-store ul, .prose-store ol { margin: .75rem 0; }
+.prose-store ul { list-style: square; padding-left: 1.25rem; }
+.prose-store ol { list-style: decimal; padding-left: 1.25rem; }
+.prose-store a { color: var(--color-gold); text-decoration: underline; }
+
+.sea { background:
+  radial-gradient(55% 60% at 72% 42%, rgb(255 110 0 / .30), transparent 70%),
+  radial-gradient(35% 40% at 75% 55%, rgb(255 196 0 / .12), transparent 70%); }
+.bob { animation: bob 6s steps(12) infinite; }
+@keyframes bob { 50% { transform: translateY(-16px); } }
+.bubble { position: absolute; bottom: 0; background: var(--color-ink); opacity: 0; animation: rise 9s steps(30) infinite; }
+@keyframes rise { 15% { opacity: .8; } 100% { transform: translateY(-460px); opacity: 0; } }
+.skeleton { background: var(--color-shell); border-radius: 6px; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .bob, .bubble, .skeleton { animation: none; } .btn { transition: none; } }
